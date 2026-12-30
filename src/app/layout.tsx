@@ -3,8 +3,9 @@ import { Albert_Sans, Young_Serif } from 'next/font/google'
 import Image from 'next/image'
 import Link from 'next/link'
 import { MobileMenu, NavLink } from '@/components/Nav'
+import { Waking } from '@/components/Waking'
 import { Cta, WhatsAppIcon } from '@/components/WhatsAppCta'
-import { getSettings, whatsappHref } from '@/lib/api'
+import { getSettings, isReady, whatsappHref } from '@/lib/api'
 import './globals.css'
 
 const serif = Young_Serif({ weight: '400', subsets: ['latin'], variable: '--serif' })
@@ -13,6 +14,7 @@ const sans = Albert_Sans({ subsets: ['latin'], variable: '--sans' })
 export const dynamic = 'force-dynamic'
 export const viewport: Viewport = { themeColor: '#0D0D0F', colorScheme: 'dark', viewportFit: 'cover' }
 export async function generateMetadata(): Promise<Metadata> {
+  if (!(await isReady())) return {}
   const s = await getSettings()
   return {
     metadataBase: new URL('https://orenzafoods.com'),
@@ -23,6 +25,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
+  if (!(await isReady())) {
+    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+    return (
+      <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>
+        <Waking>{number && <a className="button" href={`https://wa.me/${number}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>}</Waking>
+      </body></html>
+    )
+  }
   const s = await getSettings()
   const nav = [['/', s.navHome], ['/products', s.navProducts], ['/about', s.navAbout], ['/contact', s.navContact]]
   const links = nav.map(([href, label]) => <NavLink key={href} href={href}>{label}</NavLink>)

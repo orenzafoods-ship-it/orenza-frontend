@@ -9,12 +9,20 @@ export type Product = {
 }
 export type Settings = Record<string, string>
 
-// ponytail: every request reads the CMS so edits show at once; add caching if traffic ever makes that slow.
+const API = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/+$/, '')
+
+/**
+ * Answers are kept and refreshed in the background once they are 30 seconds old, so visitors still get the last good
+ * copy while a sleeping Render backend wakes up. The time limit only matters when there is no copy yet.
+ */
 async function get<T>(path: string): Promise<T> {
-  const res = await fetch(`${process.env.API_URL ?? 'http://localhost:4000'}/api/${path}`, { cache: 'no-store' })
+  const res = await fetch(`${API}/api/${path}`, { next: { revalidate: 30 }, signal: AbortSignal.timeout(8000) })
   if (!res.ok) throw new Error(`CMS returned ${res.status} for ${path}`)
   return res.json()
 }
+/** Images stored by the backend come as /uploads/...; Cloudinary ones are already full addresses. */
+const imageUrl = (path: string) => (path.startsWith('/uploads/') ? API + path : path)
+
 /** Digits for wa.me. A bare 10-digit Indian mobile gets its 91, or the link would reach another country. */
 const waDigits = (n: string) => n.replace(/\D/g, '').replace(/^0*([6-9]\d{9})$/, '91$1')
 
@@ -22,11 +30,13 @@ const waDigits = (n: string) => n.replace(/\D/g, '').replace(/^0*([6-9]\d{9})$/,
 export const getSettings = cache(async (): Promise<Settings> => {
   const s = await get<Settings>('settings')
   const digits = waDigits(s.whatsapp) || waDigits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '')
-  return { ...s, whatsapp: digits && `+${digits}`.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2') }
+  return { ...s, logo: imageUrl(s.logo), whatsapp: digits && `+${digits}`.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2') }
 })
 // A replaced image has no description of its own, so the name or heading stands in.
-export const getProducts = cache(async () => (await get<Product[]>('products')).map((p) => ({ ...p, imageAlt: p.imageAlt || p.name })))
-const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, imageAlt: b.imageAlt || b.title })))
+export const getProducts = cache(async () => (await get<Product[]>('products')).map((p) => ({ ...p, image: imageUrl(p.image), imageAlt: p.imageAlt || p.name })))
+const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, image: imageUrl(b.image), imageAlt: b.imageAlt || b.title })))
+/** False while the backend is starting and there is no saved copy to show. */
+export const isReady = () => Promise.all([getSettings(), getProducts(), getBanners()]).then(() => true, () => false)
 export const getSlides = async () => (await getBanners()).filter((b) => b.placement === 'home')
 /** Outside the Home slider, the first published banner in a placement is the one shown. */
 export const getBanner = async (placement: string) => (await getBanners()).find((b) => b.placement === placement)

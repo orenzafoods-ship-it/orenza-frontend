@@ -1,3 +1,0 @@
-module.exports=[54298,a=>{"use strict";var b=a.i(87924);a.s(["default",0,function(){return(0,b.jsx)("html",{lang:"en",children:(0,b.jsx)("body",{children:(0,b.jsx)("section",{className:"page-head",children:(0,b.jsxs)("div",{className:"wrap",children:[(0,b.jsx)("h1",{children:"This page did not load"}),(0,b.jsx)("p",{className:"lead",children:"Please try again in a minute."}),(0,b.jsx)("button",{className:"button",onClick:()=>location.reload(),children:"Try again"})]})})})})}])}];
-
-//# sourceMappingURL=frontend_src_app_global-error_tsx_17u-_wpyqcct8._.js.map
