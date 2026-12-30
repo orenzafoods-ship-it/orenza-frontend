@@ -1,7 +1,8 @@
 import { cache } from 'react'
 
+/** `image` is what to show on desktop: desktopImage, or the mobile one when that is empty. */
 export type Banner = {
-  id: number; placement: string; title: string; body: string; image: string; mobileImage: string; imageAlt: string; ctaLabel: string; ctaHref: string
+  id: number; placement: string; title: string; body: string; image: string; desktopImage?: string; mobileImage: string; imageAlt: string; ctaLabel: string; ctaHref: string
 }
 export type Product = {
   id: number; name: string; category: string; summary: string; packSize: string; specs: string; prepNotes: string
@@ -34,7 +35,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
 })
 // A replaced image has no description of its own, so the name or heading stands in.
 export const getProducts = cache(async () => (await get<Product[]>('products')).map((p) => ({ ...p, image: imageUrl(p.image), imageAlt: p.imageAlt || p.name })))
-const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, image: imageUrl(b.image), mobileImage: imageUrl(b.mobileImage), imageAlt: b.imageAlt || b.title })))
+const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, image: imageUrl((b.desktopImage ?? b.image) || b.mobileImage), mobileImage: imageUrl(b.mobileImage), imageAlt: b.imageAlt || b.title })))
 /** False while the backend is starting and there is no saved copy to show. */
 export const isReady = () => Promise.all([getSettings(), getProducts(), getBanners()]).then(() => true, () => false)
 export const getSlides = async () => (await getBanners()).filter((b) => b.placement === 'home')
