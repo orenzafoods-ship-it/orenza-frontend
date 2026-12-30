@@ -1,7 +1,7 @@
 import { cache } from 'react'
 
 export type Banner = {
-  id: number; placement: string; title: string; body: string; image: string; imageAlt: string; ctaLabel: string; ctaHref: string
+  id: number; placement: string; title: string; body: string; image: string; mobileImage: string; imageAlt: string; ctaLabel: string; ctaHref: string
 }
 export type Product = {
   id: number; name: string; category: string; summary: string; packSize: string; specs: string; prepNotes: string
@@ -21,7 +21,7 @@ async function get<T>(path: string): Promise<T> {
   return res.json()
 }
 /** Images stored by the backend come as /uploads/...; Cloudinary ones are already full addresses. */
-const imageUrl = (path: string) => (path.startsWith('/uploads/') ? API + path : path)
+const imageUrl = (path = '') => (path.startsWith('/uploads/') ? API + path : path)
 
 /** Digits for wa.me. A bare 10-digit Indian mobile gets its 91, or the link would reach another country. */
 const waDigits = (n: string) => n.replace(/\D/g, '').replace(/^0*([6-9]\d{9})$/, '91$1')
@@ -34,7 +34,7 @@ export const getSettings = cache(async (): Promise<Settings> => {
 })
 // A replaced image has no description of its own, so the name or heading stands in.
 export const getProducts = cache(async () => (await get<Product[]>('products')).map((p) => ({ ...p, image: imageUrl(p.image), imageAlt: p.imageAlt || p.name })))
-const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, image: imageUrl(b.image), imageAlt: b.imageAlt || b.title })))
+const getBanners = cache(async () => (await get<Banner[]>('banners')).map((b) => ({ ...b, image: imageUrl(b.image), mobileImage: imageUrl(b.mobileImage), imageAlt: b.imageAlt || b.title })))
 /** False while the backend is starting and there is no saved copy to show. */
 export const isReady = () => Promise.all([getSettings(), getProducts(), getBanners()]).then(() => true, () => false)
 export const getSlides = async () => (await getBanners()).filter((b) => b.placement === 'home')

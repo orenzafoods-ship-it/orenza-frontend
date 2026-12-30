@@ -27,7 +27,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
           </nav>
         )}
       </div></section>
-      {shown.length ? <ul className="cards wrap">{shown.map((p) => <ProductCard key={p.id} product={p} settings={s} />)}</ul>
+      {shown.length ? <ul className="cards wrap">{shown.map((p, i) => <ProductCard key={p.id} product={p} settings={s} first={i === 0} />)}</ul>
         : <p className="wrap empty">{s.productsEmpty}</p>}
       <EnquiryBand placement="enquiry" />
     </>

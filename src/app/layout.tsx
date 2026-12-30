@@ -29,7 +29,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
     return (
       <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>
-        <Waking>{number && <a className="button" href={`https://wa.me/${number}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>}</Waking>
+        <Waking>{number && <a className="button" href={`https://wa.me/${number}?text=${encodeURIComponent('Hello Orenza, I would like to make an enquiry.')}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>}</Waking>
       </body></html>
     )
   }

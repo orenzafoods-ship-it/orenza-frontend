@@ -20,13 +20,13 @@ export function ProductTile({ product: p, settings: s }: { product: Product; set
 }
 
 /** Full card for Products: pack, specs, prep notes, enquiry. */
-export function ProductCard({ product: p, settings: s }: { product: Product; settings: Settings }) {
+export function ProductCard({ product: p, settings: s, first }: { product: Product; settings: Settings; first?: boolean }) {
   const specs = lines(p.specs).map((l) => l.split(/:(.*)/s).map((x) => x.trim()))
   if (p.packSize) specs.unshift([s.packSizeLabel, p.packSize])
   const steps = lines(p.prepNotes)
   return (
     <li className="card" id={slug(p)}>
-      <PackFrame image={p.image} alt={p.imageAlt} sizes="(max-width: 860px) 92vw, 42vw" />
+      <PackFrame image={p.image} alt={p.imageAlt} loading={first ? 'eager' : 'lazy'} sizes="(max-width: 860px) 92vw, 42vw" />
       <div className="card-text">
         <h2>{p.name}</h2>
         <p className="lead">{p.summary}</p>
