@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/muhammedshareefcv/Desktop/Wellness%20Foods/orenza-platform/frontend/src/app/global-error.tsx"],"sourcesContent":["'use client'\nimport './globals.css'\n\nexport default function GlobalError() {\n  return (\n    <html lang=\"en\"><body><section className=\"page-head\"><div className=\"wrap\">\n      <h1>This page did not load</h1>\n      <p className=\"lead\">Please try again in a minute.</p>\n      <button className=\"button\" onClick={() => location.reload()}>Try again</button>\n    </div></section></body></html>\n  )\n}\n"],"names":["GlobalError","lang","className","onClick","location","reload"],"mappings":";;;;;AAAA;;;AAGe,SAASA;IACtB,qBACE,6LAAC;QAAKC,MAAK;kBAAK,cAAA,6LAAC;sBAAK,cAAA,6LAAC;gBAAQC,WAAU;0BAAY,cAAA,6LAAC;oBAAIA,WAAU;;sCAClE,6LAAC;sCAAG;;;;;;sCACJ,6LAAC;4BAAEA,WAAU;sCAAO;;;;;;sCACpB,6LAAC;4BAAOA,WAAU;4BAASC,SAAS,IAAMC,SAASC,MAAM;sCAAI;;;;;;;;;;;;;;;;;;;;;;;;;;;AAGnE;KARwBL"}}]
+}

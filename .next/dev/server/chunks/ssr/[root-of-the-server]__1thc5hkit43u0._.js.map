@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/muhammedshareefcv/Desktop/Wellness%20Foods/orenza-platform/frontend/src/components/NavLink.tsx"],"sourcesContent":["'use client'\nimport Link from 'next/link'\nimport { usePathname } from 'next/navigation'\n\nexport function NavLink({ href, children }: { href: string; children: React.ReactNode }) {\n  return <Link href={href} aria-current={usePathname() === href ? 'page' : undefined}>{children}</Link>\n}\n"],"names":["NavLink","href","children","undefined"],"mappings":";;;;;AACA;AACA;AAFA;;;;AAIO,SAASA,QAAQ,EAAEC,IAAI,EAAEC,QAAQ,EAA+C;IACrF,qBAAO,8OAAC,uKAAI;QAACD,MAAMA;QAAM,gBAAc,IAAA,iJAAW,QAAOA,OAAO,SAASE;kBAAYD;;;;;;AACvF"}}]
+}

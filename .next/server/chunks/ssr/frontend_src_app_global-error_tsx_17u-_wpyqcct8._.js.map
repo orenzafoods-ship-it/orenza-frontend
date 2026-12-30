@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../../frontend/src/app/global-error.tsx"],"sourcesContent":["'use client'\nimport './globals.css'\n\nexport default function GlobalError() {\n  return (\n    <html lang=\"en\"><body><section className=\"page-head\"><div className=\"wrap\">\n      <h1>This page did not load</h1>\n      <p className=\"lead\">Please try again in a minute.</p>\n      <button className=\"button\" onClick={() => location.reload()}>Try again</button>\n    </div></section></body></html>\n  )\n}\n"],"names":["GlobalError","lang","className","onClick","location","reload"],"mappings":"kCAGe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,CAAKC,KAAK,cAAK,CAAA,EAAA,EAAA,GAAA,EAAC,OAAA,UAAK,CAAA,EAAA,EAAA,GAAA,EAAC,UAAA,CAAQC,UAAU,qBAAY,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIA,UAAU,iBAClE,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAG,2BACJ,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,gBAAO,kCACpB,CAAA,EAAA,EAAA,GAAA,EAAC,SAAA,CAAOA,UAAU,SAASC,QAAS,IAAMC,SAASC,MAAM,YAAI,sBAGnE"}},
+    {"offset": {"line": 0, "column": 482}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

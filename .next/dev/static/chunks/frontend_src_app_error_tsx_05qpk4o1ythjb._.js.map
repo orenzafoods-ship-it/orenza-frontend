@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///Users/muhammedshareefcv/Desktop/Wellness%20Foods/orenza-platform/frontend/src/app/error.tsx"],"sourcesContent":["'use client'\nexport default function ErrorPage() {\n  return (\n    <section className=\"page-head\"><div className=\"wrap\">\n      <h1>This page did not load</h1>\n      <p className=\"lead\">Please try again in a minute.</p>\n      <button className=\"button\" onClick={() => location.reload()}>Try again</button>\n    </div></section>\n  )\n}\n"],"names":["ErrorPage","className","onClick","location","reload"],"mappings":";;;;;AAAA;;AACe,SAASA;IACtB,qBACE,6LAAC;QAAQC,WAAU;kBAAY,cAAA,6LAAC;YAAIA,WAAU;;8BAC5C,6LAAC;8BAAG;;;;;;8BACJ,6LAAC;oBAAEA,WAAU;8BAAO;;;;;;8BACpB,6LAAC;oBAAOA,WAAU;oBAASC,SAAS,IAAMC,SAASC,MAAM;8BAAI;;;;;;;;;;;;;;;;;AAGnE;KARwBJ"}}]
+}
