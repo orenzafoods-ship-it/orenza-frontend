@@ -25,7 +25,7 @@ async function get<T>(path: string): Promise<T> {
 const imageUrl = (path = '') => (path.startsWith('/uploads/') ? API + path : path)
 
 /** Digits for wa.me. A bare 10-digit Indian mobile gets its 91, or the link would reach another country. */
-const waDigits = (n: string) => n.replace(/\D/g, '').replace(/^0*([6-9]\d{9})$/, '91$1')
+export const waDigits = (n: string) => n.replace(/\D/g, '').replace(/^0*([6-9]\d{9})$/, '91$1')
 
 /** The WhatsApp number saved in the admin wins; otherwise NEXT_PUBLIC_WHATSAPP_NUMBER is used. */
 export const getSettings = cache(async (): Promise<Settings> => {

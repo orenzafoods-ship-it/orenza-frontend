@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { MobileMenu, NavLink } from '@/components/Nav'
 import { Waking } from '@/components/Waking'
 import { Cta, WhatsAppIcon } from '@/components/WhatsAppCta'
-import { getSettings, isReady, whatsappHref } from '@/lib/api'
+import { getSettings, isReady, waDigits, whatsappHref } from '@/lib/api'
 import './globals.css'
 
 const serif = Young_Serif({ weight: '400', subsets: ['latin'], variable: '--serif' })
@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   if (!(await isReady())) {
-    const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER
+    const number = waDigits(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '')
     return (
       <html lang="en" className={`${serif.variable} ${sans.variable}`}><body>
         <Waking>{number && <a className="button" href={`https://wa.me/${number}?text=${encodeURIComponent('Hello Orenza, I would like to make an enquiry.')}`} target="_blank" rel="noopener noreferrer">Enquire on WhatsApp</a>}</Waking>
